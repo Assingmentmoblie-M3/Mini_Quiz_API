@@ -18,8 +18,9 @@ class UserResource extends JsonResource
             'user_id' => $this->user_id,
             'email' => $this->email,
             'role_id' => $this->role_id,
-            'status' => $this->status
+            'status' => $this->status,
+            'created_at' => $this->created_at->format('Y-m-d H:i:s'),
         ];
-        parent::toArray($request);
+        
     }
 }

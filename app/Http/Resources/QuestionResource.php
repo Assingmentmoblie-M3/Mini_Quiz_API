@@ -17,13 +17,19 @@ class QuestionResource extends JsonResource
         return[
             'question_id' => $this->question_id,
             'question' => $this->question,
+            'score' => $this->score,
             'level' => [
-                'id' => $this->level->level_id,
-                'level_name' => $this->level_name
+                'level_id' => $this->level->level_id,
+                'level_name' => $this->level->name,
+                'description' => $this->level->description,
+                'created_at' => $this->level->created_at->format('Y-m-d H:i:s'),
             ],
             'category' => [
-                'id' => $this->category->category_id,
-                'category_name' => $this->category_name
+                'category_id' => $this->category->category_id,
+                'category_name' => $this->category->name,
+                'description' => $this->category->description,
+                'created_at' => $this->category->created_at->format('Y-m-d H:i:s'),
+
             ]
         ]; parent::toArray($request);
     }

@@ -19,9 +19,12 @@ class LevelResource extends JsonResource
             'level_name' => $this->name,
             'description' => $this->description,
             'category' => [
-                'id' => $this->category->category_id,
-                'name' => $this->category_name
-            ]
+                'category_id' => $this->category->category_id,
+                'category_name' => $this->category->name,
+                'description' => $this->category->description,
+                'created_at' => $this->category->created_at->format('Y-m-d H:i:s'),
+            ],
+            'created_at' => $this->created_at,
 
         ]; parent::toArray($request);
     }

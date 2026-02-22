@@ -14,6 +14,9 @@ class Level extends Model
         'category_id'
     ];
     protected $primaryKey = 'level_id';
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
     public function questions()
     {
         return $this->hasMany(Question::class, 'level_id', 'level_id');

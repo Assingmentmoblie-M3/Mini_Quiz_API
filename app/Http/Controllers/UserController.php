@@ -14,8 +14,8 @@ class UserController extends Controller
             'sort' => 'nullable|string',
             'column' => 'nullable|string',
         ]);
-        $perpage = $req->input('perpage') ?? 10;
-        $sort = $req->input('sort') ?? 'desc';
+        $perpage = $req->input('perpage') ?? 20;
+        $sort = $req->input('sort') ?? 'asc';
         $column = $req->input('column') ?? 'user_id';
         $users = User::when($req->search, function ($query, $search) {
             $query->where('email', 'like', '%' . $search . '%');
@@ -55,7 +55,7 @@ class UserController extends Controller
         return response()->json([
             'result' => true,
             'message' => 'User created successfully',
-             
+            
         ], 201);
     }
  
@@ -96,4 +96,29 @@ class UserController extends Controller
             'message' => 'User deleted successfully',
         ]);
     } 
+    public function login(Request $req)
+{
+    $req->validate([
+        'email' => 'required|email|max:255',
+    ]);
+
+    // Check if user exists
+    $user = User::where('email', $req->email)->first();
+
+    // If not exists → create new user
+    if (!$user) {
+        $user = User::create([
+            'email' => $req->email,
+            'role_id' => 0,
+            'status' => 1
+        ]);
+        
+    }
+
+    return response()->json([
+        'result' => true,
+        'message' => 'Login successful',
+        'data' => new UserResource($user)
+    ], 200);
+}
 }

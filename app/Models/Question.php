@@ -15,6 +15,9 @@ class Question extends Model
         'score'
     ];
     protected $primaryKey = 'question_id';
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id', 'category_id');

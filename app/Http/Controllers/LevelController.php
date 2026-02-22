@@ -39,6 +39,15 @@ class LevelController extends Controller
         ]);
     }
 
+    public function getByCategory($category_id)
+    {
+        $levels = Level::where('category_id', $category_id)->get();
+        return response()->json([
+            'result' => true,
+            'message' => 'Get levels by category successfully.',
+            'data' => LevelResource::collection($levels)
+        ]);
+    }
     public function store(Request $req)
     {
         $req->validate([

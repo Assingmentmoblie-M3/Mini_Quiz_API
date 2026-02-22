@@ -17,6 +17,9 @@ class Answer extends Model
         'answer_d',
         'correct_options'
     ];
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
     public function question()
     {
         return $this->belongsTo(Question::class, 'question_id', 'question_id');

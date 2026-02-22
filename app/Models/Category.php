@@ -13,6 +13,10 @@ class Category extends Model
         'description'
     ];
     protected $primaryKey = 'category_id';
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
+
     public function levels()
     {
         return $this->hasMany(Level::class, 'category_id', 'category_id');

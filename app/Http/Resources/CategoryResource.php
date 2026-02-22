@@ -17,7 +17,8 @@ class CategoryResource extends JsonResource
         return[
             'category_id' => $this->category_id,
             'category_name' => $this->name,
-            'description' => $this->description
+            'description' => $this->description,
+            'created_at' => $this->created_at->format('Y-m-d H:i:s'),
         ]; parent::toArray($request);
     }
 }

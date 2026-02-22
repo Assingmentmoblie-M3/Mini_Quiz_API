@@ -16,7 +16,10 @@ class AnswerResource extends JsonResource
     {
         return[
             'answer_id' => $this->answer_id,
-            'question_id' => $this->question_id,
+            'question' => [
+                'question_id' => $this->question->question_id,
+                'question_name' => $this->question->question,
+            ],
             'answer_a' => $this->answer_a,
             'answer_b' => $this->answer_b,
             'answer_c' => $this->answer_c,

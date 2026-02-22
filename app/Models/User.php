@@ -17,6 +17,9 @@ class User extends Authenticatable
         'role_id',
         'status'
     ];
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
     protected $primaryKey = 'user_id';
     public function results()
     {
